@@ -1,0 +1,33 @@
+---
+import Layout from './Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+}
+
+const { title, description, canonicalUrl } = Astro.props;
+---
+
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <Navbar />
+  <main class="help">
+    <article class="container">
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .help { padding: clamp(2rem, 7vw, 4rem) 0 5rem; }
+  .help .container { max-width: 720px; }
+  .help :global(h1) { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.25rem); }
+  .help :global(h2) { margin: 2rem 0 .65rem; font-size: 1.3rem; }
+  .help :global(p), .help :global(li) { line-height: 1.7; }
+  .help :global(li + li) { margin-top: .45rem; }
+  .help :global(a) { text-decoration: underline; text-underline-offset: .15em; }
+</style>
