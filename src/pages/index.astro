@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FeaturedApps from '../components/FeaturedApps.astro';
-import featuredStyles from '../styles/featured-apps.css?url';
+// Keep showcase styles with the HTML so a stale/missing asset cannot unstyle the app sections.
+import featuredStyles from '../styles/featured-apps.css?inline';
 import homeStyles from '../styles/mountain-home.css?url';
 import { retiredApps } from '../data/apps';
 const schema = {
@@ -27,7 +28,7 @@ const schema = {
 ---
 <Layout title="Savoie Apps | Apps & Tools" description="Independent iPhone apps and useful tools from Savoie Apps. Explore BeLoved, Flip Clock Flow, Infinite Ruler and more, or get in touch about working together." canonicalUrl="https://savoie.app/" ogImageAlt="Savoie Apps — Small iPhone apps, thoughtfully made." analyticsPageType="portfolio_home" customStyles>
   <link slot="head" rel="stylesheet" href={homeStyles} />
-  <link slot="head" rel="stylesheet" href={featuredStyles} />
+  <style slot="head" is:inline set:html={featuredStyles}></style>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <a class="skip-link" href="#apps">Skip to apps</a>
