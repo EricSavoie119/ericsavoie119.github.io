@@ -42,20 +42,6 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
         </div>
       ))}
     </section>
-
-    <section class="list" id="longer">
-      <h2>Longer words</h2>
-      <p id="list-status">Looking for your word list…</p>
-      <div class="actions">
-        <label class="file" for="file"><span id="file-label">Load a CSW24 list</span>
-          <input id="file" type="file" accept=".txt,.csv,text/plain" />
-        </label>
-        <button id="remove" type="button" hidden>Remove list</button>
-      </div>
-      <p class="note">Use a text file with one word per line, from a copy of the list you are entitled to use. It is saved in this browser only and is never uploaded.</p>
-    </section>
-
-    <p class="note">CSW24 is the 2024 edition of Collins Scrabble Words, published by HarperCollins. This page is not affiliated with Collins, Mattel or Hasbro and does not include the full list.</p>
   </main>
   </body>
 </html>
@@ -66,10 +52,8 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   form label { display: block; margin-bottom: .4rem; }
   .row { display: flex; gap: .5rem; }
   #word { flex: 1; min-width: 0; font: inherit; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; padding: .7rem .9rem; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; }
-  button, .file { font: inherit; font-weight: 700; min-height: 44px; padding: .6rem 1rem; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; }
-  .file { position: relative; }
-  .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
-  .file:focus-within, button:focus-visible, #word:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
+  button { font: inherit; font-weight: 700; min-height: 44px; padding: .6rem 1rem; border: 2px solid currentColor; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; }
+  button:focus-visible, #word:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
   #result { margin-top: 1rem; display: grid; gap: .5rem; }
   #result:empty { margin-top: 0; }
   #result :global(.verdict) { border-radius: 10px; padding: .9rem 1rem; color: #fff; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
@@ -77,56 +61,24 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   #result :global(.valid) { background: #17693a; }
   #result :global(.invalid) { background: #a32a1c; }
   #result :global(a) { color: inherit; font-weight: 700; text-decoration: underline; }
-  h2 { font-size: 1.15rem; margin-bottom: .5rem; }
   #no-match { margin-top: 1rem; }
   .letter { display: grid; grid-template-columns: 3rem 1fr; border-top: 3px solid var(--color-text-primary); margin-top: 1.25rem; padding-top: .75rem; }
   .letter h3 { font-size: 2rem; line-height: 1; color: var(--color-accent); }
   .entry { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding: .35rem .6rem; }
   .entry:nth-child(odd of :not([hidden])) { background: #eef0f4; border-radius: 6px; }
   .entry dt { font-weight: 800; }
-  .list { border-top: 1px solid currentColor; padding-top: 1rem; margin-top: 1.5rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
-  .note { font-size: .85rem; opacity: .8; }
   [hidden] { display: none; }
 </style>
 
 <script>
-  import { parseWordList, parseQuery } from '../../scripts/wordList.mjs';
-  import { TWO_LETTER_MEANINGS, TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
+  import { parseQuery } from '../../scripts/wordList.mjs';
+  import { TWO_LETTER_MEANINGS } from '../../scripts/twoLetterWords.mjs';
 
   const COLLINS = 'https://scrabble.collinsdictionary.com/check/';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const input = $<HTMLInputElement>('word');
   const result = $('result');
-  const status = $('list-status');
-  const file = $<HTMLInputElement>('file');
-  const remove = $<HTMLButtonElement>('remove');
-  type Saved = { name: string; words: string };
-  const twos = new Set(TWO_LETTER_WORDS);
-  let words: Set<string> | null = null;
-
-  function store<T>(mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-    return new Promise((resolve, reject) => {
-      const open = indexedDB.open('csw-checker', 1);
-      open.onupgradeneeded = () => open.result.createObjectStore('lists');
-      open.onerror = () => reject(open.error);
-      open.onsuccess = () => {
-        const tx = open.result.transaction('lists', mode);
-        const request = run(tx.objectStore('lists'));
-        tx.oncomplete = () => { open.result.close(); resolve(request.result); };
-        tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
-      };
-    });
-  }
-
-  function showList(saved: Saved | null) {
-    words = saved ? new Set(saved.words.split('\n')) : null;
-    remove.hidden = !saved;
-    $('file-label').textContent = saved ? 'Replace list' : 'Load a CSW24 list';
-    status.textContent = saved
-      ? `Checking against ${saved.name}, ${words!.size.toLocaleString()} words.`
-      : 'Two-letter words work now. To check longer words here, load a CSW24 list on this device.';
-  }
+  const meanings = new Map(Object.entries(TWO_LETTER_MEANINGS));
 
   /** Shows only the two-letter words that start with what has been typed. */
   function filterList() {
@@ -152,71 +104,36 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
     const query = parseQuery(input.value);
     if (!query.length) return;
     $('no-match').hidden = true;
-    // Without a loaded list only two-letter words can be answered here.
-    const known = words ? query : query.filter((word) => word.length === 2);
-    for (const word of known) {
-      const valid = (words ?? twos).has(word);
+    // Only two-letter words can be judged here. Anything else goes to Collins, never to "not valid".
+    for (const word of query.filter((typed) => typed.length === 2)) {
+      const meaning = meanings.get(word);
       const row = document.createElement('div');
-      row.className = `verdict ${valid ? 'valid' : 'invalid'}`;
-      row.textContent = `${word} is ${valid ? 'valid' : 'not valid'}`;
-      if (word in TWO_LETTER_MEANINGS && valid) {
-        const meaning = document.createElement('div');
-        meaning.className = 'meaning';
-        meaning.textContent = TWO_LETTER_MEANINGS[word as keyof typeof TWO_LETTER_MEANINGS];
-        row.append(meaning);
+      row.className = `verdict ${meaning ? 'valid' : 'invalid'}`;
+      row.textContent = `${word} is ${meaning ? 'valid' : 'not valid'}`;
+      if (meaning) {
+        const detail = document.createElement('div');
+        detail.className = 'meaning';
+        detail.textContent = meaning;
+        row.append(detail);
       }
       result.append(row);
     }
-    const [unknown] = query.filter((word) => !known.includes(word));
-    if (unknown) {
+    const other = query.find((typed) => typed.length !== 2);
+    if (other) {
       const p = document.createElement('p');
       const link = document.createElement('a');
       link.href = COLLINS;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = `copy ${unknown} and open Collins' own checker`;
-      link.addEventListener('click', () => { navigator.clipboard?.writeText(unknown).catch(() => {}); });
-      const jump = document.createElement('a');
-      jump.href = '#longer';
-      jump.textContent = 'Load one below';
-      p.append('Longer words need a loaded list. ', jump, ' or ', link, '.');
+      link.textContent = `Copy ${other} and open Collins' own checker`;
+      link.addEventListener('click', () => { navigator.clipboard?.writeText(other).catch(() => {}); });
+      p.append('This page only checks two-letter words. ', link, '.');
       result.append(p);
     }
   }
 
   $('check').addEventListener('submit', (event) => { event.preventDefault(); check(); input.select(); });
   input.addEventListener('input', () => { result.replaceChildren(); filterList(); });
-
-  file.addEventListener('change', async () => {
-    const chosen = file.files?.[0];
-    file.value = '';
-    if (!chosen) return;
-    const list = parseWordList(await chosen.text());
-    if (list.length < 1000) {
-      status.textContent = `${chosen.name} doesn't look like a full word list. It needs one word per line.`;
-      return;
-    }
-    const saved = { name: chosen.name, words: list.join('\n') };
-    showList(saved);
-    check();
-    try {
-      await store('readwrite', (s) => s.put(saved, 'current'));
-    } catch {
-      status.textContent += ' This browser could not save it, so you will need to load it again next time.';
-    }
-  });
-
-  remove.addEventListener('click', async () => {
-    showList(null);
-    result.replaceChildren();
-    try {
-      await store('readwrite', (s) => s.delete('current'));
-    } catch {
-      status.textContent += ' If a copy was saved in this browser, it could not be deleted.';
-    }
-  });
-
-  store<Saved | undefined>('readonly', (s) => s.get('current')).then((s) => showList(s ?? null), () => showList(null));
 
   // Browsers can restore typed text when the page is reopened.
   filterList();
