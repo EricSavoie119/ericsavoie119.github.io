@@ -1,6 +1,6 @@
 ---
 import globalStyles from '../../styles/global.css?url';
-import { TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
+import { TWO_LETTER_MEANINGS, TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
 
 const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => TWO_LETTER_WORDS.filter((w) => w[0] === letter));
 ---
@@ -33,13 +33,18 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
 
     <section class="twos">
       <h2>Two-letter words</h2>
-      <p>All {TWO_LETTER_WORDS.length} in CSW24.</p>
-      <ul>
-        {groups.map((group) => <li>{group.map((word) => <span>{word}</span>)}</li>)}
-      </ul>
+      <p>All {TWO_LETTER_WORDS.length} in CSW24, with a short meaning for each. Many have other meanings too.</p>
+      {groups.map((group) => (
+        <div class="letter">
+          <h3>{group[0][0]}</h3>
+          <dl>
+            {group.map((word) => <div class="entry"><dt>{word}</dt><dd>{TWO_LETTER_MEANINGS[word]}</dd></div>)}
+          </dl>
+        </div>
+      ))}
     </section>
 
-    <section class="list">
+    <section class="list" id="longer">
       <h2>Longer words</h2>
       <p id="list-status">Looking for your word list…</p>
       <div class="actions">
@@ -68,13 +73,17 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   .file:focus-within, button:focus-visible, #word:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
   #result { margin: 1.25rem 0; min-height: 4.5rem; display: grid; gap: .5rem; }
   #result :global(.verdict) { border-radius: 10px; padding: .9rem 1rem; color: #fff; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+  #result :global(.meaning) { font-size: .95rem; font-weight: 400; }
   #result :global(.valid) { background: #17693a; }
   #result :global(.invalid) { background: #a32a1c; }
   #result :global(a) { color: inherit; font-weight: 700; text-decoration: underline; }
   h2 { font-size: 1.15rem; margin-bottom: .5rem; }
   .twos { border-top: 1px solid currentColor; padding-top: 1rem; }
-  .twos ul { list-style: none; margin-top: .75rem; }
-  .twos li { display: flex; flex-wrap: wrap; gap: .15rem .9rem; padding: .35rem 0; border-bottom: 1px solid var(--color-border); font-weight: 600; }
+  .letter { display: grid; grid-template-columns: 3rem 1fr; border-top: 3px solid var(--color-text-primary); margin-top: 1.5rem; padding-top: .75rem; }
+  .letter h3 { font-size: 2rem; line-height: 1; color: var(--color-accent); }
+  .entry { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding: .35rem .6rem; }
+  .entry:nth-child(odd) { background: #eef0f4; border-radius: 6px; }
+  .entry dt { font-weight: 800; }
   .list { border-top: 1px solid currentColor; padding-top: 1rem; margin-top: 1rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
   .note { font-size: .85rem; opacity: .8; }
@@ -83,7 +92,7 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
 
 <script>
   import { parseWordList, parseQuery } from '../../scripts/wordList.mjs';
-  import { TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
+  import { TWO_LETTER_MEANINGS, TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
 
   const COLLINS = 'https://scrabble.collinsdictionary.com/check/';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -130,6 +139,12 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
       const row = document.createElement('div');
       row.className = `verdict ${valid ? 'valid' : 'invalid'}`;
       row.textContent = `${word} is ${valid ? 'valid' : 'not valid'}`;
+      if (word in TWO_LETTER_MEANINGS && valid) {
+        const meaning = document.createElement('div');
+        meaning.className = 'meaning';
+        meaning.textContent = TWO_LETTER_MEANINGS[word as keyof typeof TWO_LETTER_MEANINGS];
+        row.append(meaning);
+      }
       result.append(row);
     }
     const [unknown] = query.filter((word) => !known.includes(word));
@@ -139,9 +154,12 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
       link.href = COLLINS;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = `Copy ${unknown} and open Collins' own checker`;
+      link.textContent = `copy ${unknown} and open Collins' own checker`;
       link.addEventListener('click', () => { navigator.clipboard?.writeText(unknown).catch(() => {}); });
-      p.append('Longer words need a loaded list. ', link, '.');
+      const jump = document.createElement('a');
+      jump.href = '#longer';
+      jump.textContent = 'Load one below';
+      p.append('Longer words need a loaded list. ', jump, ' or ', link, '.');
       result.append(p);
     }
   }
