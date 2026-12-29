@@ -1,28 +1,135 @@
-/** Two-letter words in CSW24. Checked 2026-12-29 against Collins' own two-letter list and two published CSW24 lists. */
-export const TWO_LETTER_WORDS = (
-  'AA AB AD AE AG AH AI AL AM AN AR AS AT AW AX AY ' +
-  'BA BE BI BO BY ' +
-  'CH ' +
-  'DA DE DI DO ' +
-  'EA ED EE EF EH EL EM EN ER ES ET EW EX ' +
-  'FA FE FY ' +
-  'GI GO GU ' +
-  'HA HE HI HM HO ' +
-  'ID IF IN IO IS IT ' +
-  'JA JO ' +
-  'KA KI KO KY ' +
-  'LA LI LO ' +
-  'MA ME MI MM MO MU MY ' +
-  'NA NE NO NU NY ' +
-  'OB OD OE OF OH OI OK OM ON OO OP OR OS OU OW OX OY ' +
-  'PA PE PI PO ' +
-  'QI ' +
-  'RE ' +
-  'SH SI SO ST ' +
-  'TA TE TI TO ' +
-  'UG UH UM UN UP UR US UT ' +
-  'WE WO ' +
-  'XI XU ' +
-  'YA YE YO YU ' +
-  'ZA ZE ZO '
-).trim().split(' ');
+/**
+ * Two-letter words in CSW24. The words were checked 2026-12-29 against Collins' own two-letter
+ * list and two published CSW24 lists. The meanings are our own wording, one common sense each.
+ */
+export const TWO_LETTER_MEANINGS = {
+  AA: 'rough, jagged lava',
+  AB: 'a stomach muscle',
+  AD: 'an advertisement',
+  AE: 'Scots word for one',
+  AG: 'farming, short for agriculture',
+  AH: 'a cry of surprise or pleasure; to make that cry',
+  AI: 'a three-toed sloth',
+  AL: 'an Asian tree, also called Indian mulberry',
+  AM: 'the form of "be" used with I',
+  AN: 'used instead of "a" before a vowel sound',
+  AR: 'the letter R',
+  AS: 'while; in the same way that',
+  AT: 'in the position of',
+  AW: 'a sound of sympathy or disappointment',
+  AX: 'a chopping tool; to cut something drastically',
+  AY: 'yes; a vote in favour',
+  BA: 'the soul, in ancient Egyptian belief',
+  BE: 'to exist',
+  BI: 'short for bisexual',
+  BO: 'a friendly name for a man',
+  BY: 'next to; a pass straight to the next round',
+  CH: 'an old dialect form of I',
+  DA: 'a heavy Burmese knife; dad',
+  DE: 'of or from, used in names',
+  DI: 'gods, a plural of deus',
+  DO: 'to carry out; a party',
+  EA: 'dialect word for a river',
+  ED: 'short for education',
+  EE: 'Scots word for an eye',
+  EF: 'the letter F',
+  EH: 'what did you say?; to say "eh"',
+  EL: 'the letter L; a city railway on raised tracks',
+  EM: 'a printing measure, as wide as the type is high',
+  EN: 'a printing measure, half an em',
+  ER: 'a sound made when hesitating',
+  ES: 'the letter S',
+  ET: 'dialect word for ate',
+  EW: 'a cry of disgust',
+  EX: 'a former partner; to cross out',
+  FA: 'the fourth note of the sung scale',
+  FE: 'a Hebrew letter, also spelled pe',
+  FY: 'an old cry of disapproval',
+  GI: 'a suit worn for judo or karate',
+  GO: 'to move or leave; a turn; a board game',
+  GU: 'an old Shetland violin',
+  HA: 'a cry of triumph or surprise',
+  HE: 'that male person or animal',
+  HI: 'hello',
+  HM: 'a sound made when thinking or doubting',
+  HO: 'a call for attention; a deep laugh',
+  ID: 'the instinctive part of the mind',
+  IF: 'on condition that; a doubt',
+  IN: 'inside; fashionable',
+  IO: 'a cry of joy or triumph; a kind of moth',
+  IS: 'the form of "be" used with he, she or it',
+  IT: 'that thing',
+  JA: 'yes, in South Africa',
+  JO: 'Scots word for a sweetheart',
+  KA: 'the spirit, in ancient Egyptian belief',
+  KI: 'life energy, another spelling of qi',
+  KO: 'a Māori digging stick',
+  KY: 'Scots word for cows',
+  LA: 'the sixth note of the sung scale',
+  LI: 'a Chinese unit of distance, about half a kilometre',
+  LO: 'look!',
+  MA: 'mother',
+  ME: 'the person speaking',
+  MI: 'the third note of the sung scale',
+  MM: 'a sound of enjoyment or agreement',
+  MO: 'a short time, short for moment',
+  MU: 'a Greek letter',
+  MY: 'belonging to me',
+  NA: 'Scots word for no or not',
+  NE: 'an old word for not or nor',
+  NO: 'the opposite of yes; a refusal',
+  NU: 'a Greek letter',
+  NY: 'an old spelling of nigh, meaning near',
+  OB: 'an old word for an objection',
+  OD: 'a force once thought to run through all nature',
+  OE: 'a whirlwind near the Faroe Islands; a grandchild',
+  OF: 'belonging to; made from',
+  OH: 'a cry of surprise; to make that cry',
+  OI: 'a shout to get attention',
+  OK: 'all right; approval',
+  OM: 'a sacred sound chanted in meditation',
+  ON: 'touching the top of; working, not off',
+  OO: 'Scots word for wool',
+  OP: 'a medical operation',
+  OR: 'used to give a choice; gold, in heraldry',
+  OS: 'a bone; a mouth or opening',
+  OU: 'South African word for a man',
+  OW: 'a cry of pain',
+  OX: 'a bull or cow, often one used for farm work',
+  OY: 'Scots word for a grandchild; a cry of dismay',
+  PA: 'father; a Māori fort',
+  PE: 'a Hebrew letter',
+  PI: 'a Greek letter; the number 3.14159…',
+  PO: 'a chamber pot',
+  QI: 'life energy, in Chinese thought',
+  RE: 'about; the second note of the sung scale',
+  SH: 'be quiet!',
+  SI: 'an older name for the note ti',
+  SO: 'therefore; to such a degree',
+  ST: 'a sound asking for silence or attention',
+  TA: 'thanks',
+  TE: 'the seventh note of the sung scale, also spelled ti',
+  TI: 'the seventh note of the sung scale; a Pacific plant',
+  TO: 'towards',
+  UG: 'dialect word meaning to loathe',
+  UH: 'a sound made when hesitating',
+  UM: 'a sound made when hesitating; to make that sound',
+  UN: 'dialect word for one, as in "a good un"',
+  UP: 'to a higher place; to raise',
+  UR: 'a sound made when hesitating',
+  US: 'the people speaking',
+  UT: 'an older name for the note doh',
+  WE: 'the speaker and others',
+  WO: 'an old spelling of woe',
+  XI: 'a Greek letter',
+  XU: 'a small unit of Vietnamese money',
+  YA: 'an Asian pear; you, informally',
+  YE: 'an old word for you or the',
+  YO: 'a greeting or call for attention',
+  YU: 'jade, in Chinese',
+  ZA: 'short for pizza',
+  ZE: 'a gender-neutral pronoun',
+  ZO: 'a cross between a yak and a cow',
+};
+
+export const TWO_LETTER_WORDS = Object.keys(TWO_LETTER_MEANINGS);
