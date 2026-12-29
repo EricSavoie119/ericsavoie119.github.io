@@ -31,14 +31,13 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
 
     <div id="result" role="status" aria-live="polite"></div>
 
-    <section class="twos">
-      <h2>Two-letter words</h2>
-      <p>All {TWO_LETTER_WORDS.length} in CSW24, with a short meaning for each. Many have other meanings too.</p>
+    <section class="twos" aria-label="Two-letter words">
+      <p id="no-match" role="status" hidden></p>
       {groups.map((group) => (
         <div class="letter">
           <h3>{group[0][0]}</h3>
           <dl>
-            {group.map((word) => <div class="entry"><dt>{word}</dt><dd>{TWO_LETTER_MEANINGS[word]}</dd></div>)}
+            {group.map((word) => <div class="entry" data-word={word}><dt>{word}</dt><dd>{TWO_LETTER_MEANINGS[word]}</dd></div>)}
           </dl>
         </div>
       ))}
@@ -71,20 +70,21 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   .file { position: relative; }
   .file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
   .file:focus-within, button:focus-visible, #word:focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
-  #result { margin: 1.25rem 0; min-height: 4.5rem; display: grid; gap: .5rem; }
+  #result { margin-top: 1rem; display: grid; gap: .5rem; }
+  #result:empty { margin-top: 0; }
   #result :global(.verdict) { border-radius: 10px; padding: .9rem 1rem; color: #fff; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
   #result :global(.meaning) { font-size: .95rem; font-weight: 400; }
   #result :global(.valid) { background: #17693a; }
   #result :global(.invalid) { background: #a32a1c; }
   #result :global(a) { color: inherit; font-weight: 700; text-decoration: underline; }
   h2 { font-size: 1.15rem; margin-bottom: .5rem; }
-  .twos { border-top: 1px solid currentColor; padding-top: 1rem; }
-  .letter { display: grid; grid-template-columns: 3rem 1fr; border-top: 3px solid var(--color-text-primary); margin-top: 1.5rem; padding-top: .75rem; }
+  #no-match { margin-top: 1rem; }
+  .letter { display: grid; grid-template-columns: 3rem 1fr; border-top: 3px solid var(--color-text-primary); margin-top: 1.25rem; padding-top: .75rem; }
   .letter h3 { font-size: 2rem; line-height: 1; color: var(--color-accent); }
   .entry { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; padding: .35rem .6rem; }
-  .entry:nth-child(odd) { background: #eef0f4; border-radius: 6px; }
+  .entry:nth-child(odd of :not([hidden])) { background: #eef0f4; border-radius: 6px; }
   .entry dt { font-weight: 800; }
-  .list { border-top: 1px solid currentColor; padding-top: 1rem; margin-top: 1rem; }
+  .list { border-top: 1px solid currentColor; padding-top: 1rem; margin-top: 1.5rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
   .note { font-size: .85rem; opacity: .8; }
   [hidden] { display: none; }
@@ -128,10 +128,30 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
       : 'Two-letter words work now. To check longer words here, load a CSW24 list on this device.';
   }
 
+  /** Shows only the two-letter words that start with what has been typed. */
+  function filterList() {
+    const query = parseQuery(input.value);
+    let shown = 0;
+    for (const letter of document.querySelectorAll<HTMLElement>('.letter')) {
+      let inLetter = 0;
+      for (const entry of letter.querySelectorAll<HTMLElement>('.entry')) {
+        entry.hidden = query.length > 0 && !query.some((typed) => entry.dataset.word!.startsWith(typed));
+        if (!entry.hidden) inLetter += 1;
+      }
+      letter.hidden = !inLetter;
+      shown += inLetter;
+    }
+    const message = $('no-match');
+    message.hidden = shown > 0;
+    const long = query.find((word) => word.length > 2);
+    message.textContent = shown ? '' : long ? `Press Check to look up ${long}.` : `No two-letter words start with ${query.join(' or ')}.`;
+  }
+
   function check() {
     result.replaceChildren();
     const query = parseQuery(input.value);
     if (!query.length) return;
+    $('no-match').hidden = true;
     // Without a loaded list only two-letter words can be answered here.
     const known = words ? query : query.filter((word) => word.length === 2);
     for (const word of known) {
@@ -165,7 +185,7 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   }
 
   $('check').addEventListener('submit', (event) => { event.preventDefault(); check(); input.select(); });
-  input.addEventListener('input', () => result.replaceChildren());
+  input.addEventListener('input', () => { result.replaceChildren(); filterList(); });
 
   file.addEventListener('change', async () => {
     const chosen = file.files?.[0];
@@ -197,4 +217,7 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   });
 
   store<Saved | undefined>('readonly', (s) => s.get('current')).then((s) => showList(s ?? null), () => showList(null));
+
+  // Browsers can restore typed text when the page is reopened.
+  filterList();
 </script>
