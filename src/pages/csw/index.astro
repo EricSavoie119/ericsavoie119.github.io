@@ -1,30 +1,35 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Footer from '../../components/Footer.astro';
+import globalStyles from '../../styles/global.css?url';
 import { TWO_LETTER_WORDS } from '../../scripts/twoLetterWords.mjs';
 
 const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => TWO_LETTER_WORDS.filter((w) => w[0] === letter));
 ---
-<Layout
-  title="CSW24 Word Checker — Savoie Apps"
-  description="Check whether a word is valid in Collins Scrabble Words 2024 (CSW24)."
-  canonicalUrl="https://savoie.app/csw/"
-  analyticsPageType="tool"
->
-  <Navbar />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSW24 Word Checker</title>
+    <meta name="description" content="Check whether a word is valid in Collins Scrabble Words 2024 (CSW24)." />
+    <link rel="canonical" href="https://savoie.app/csw/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href={globalStyles} />
+  </head>
+  <body>
   <main class="csw">
     <h1>CSW24 word checker</h1>
 
     <form id="check" autocomplete="off">
       <label for="word">Word to check</label>
       <div class="row">
-        <input id="word" class="ph-no-capture" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="120" autofocus />
+        <input id="word" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="120" autofocus />
         <button type="submit">Check</button>
       </div>
     </form>
 
-    <div id="result" class="ph-no-capture" role="status" aria-live="polite"></div>
+    <div id="result" role="status" aria-live="polite"></div>
 
     <section class="twos">
       <h2>Two-letter words</h2>
@@ -48,8 +53,8 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
 
     <p class="note">CSW24 is the 2024 edition of Collins Scrabble Words, published by HarperCollins. This page is not affiliated with Collins, Mattel or Hasbro and does not include the full list.</p>
   </main>
-  <Footer />
-</Layout>
+  </body>
+</html>
 
 <style>
   .csw { max-width: 560px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
