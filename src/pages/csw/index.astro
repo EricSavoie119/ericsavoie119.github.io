@@ -34,7 +34,7 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
     <section class="twos" aria-label="Two-letter words">
       <p id="no-match" role="status" hidden></p>
       {groups.map((group) => (
-        <div class="letter">
+        <div class="letter" data-letter={group[0][0]}>
           <h3>{group[0][0]}</h3>
           <dl>
             {group.map((word) => <div class="entry" data-word={word}><dt>{word}</dt><dd>{TWO_LETTER_MEANINGS[word]}</dd></div>)}
@@ -80,23 +80,28 @@ const groups = [...new Set(TWO_LETTER_WORDS.map((w) => w[0]))].map((letter) => T
   const result = $('result');
   const meanings = new Map(Object.entries(TWO_LETTER_MEANINGS));
 
-  /** Shows only the two-letter words that start with what has been typed. */
+  const list = document.querySelector<HTMLElement>('.twos')!;
+  const letters = [...list.querySelectorAll<HTMLElement>('.letter')];
+
+  /** Shows the two-letter words that contain what has been typed, those starting with it first. */
   function filterList() {
     const query = parseQuery(input.value);
     let shown = 0;
-    for (const letter of document.querySelectorAll<HTMLElement>('.letter')) {
+    for (const letter of letters) {
       let inLetter = 0;
       for (const entry of letter.querySelectorAll<HTMLElement>('.entry')) {
-        entry.hidden = query.length > 0 && !query.some((typed) => entry.dataset.word!.startsWith(typed));
+        entry.hidden = query.length > 0 && !query.some((typed) => entry.dataset.word!.includes(typed));
         if (!entry.hidden) inLetter += 1;
       }
       letter.hidden = !inLetter;
       shown += inLetter;
     }
+    const startsTyped = (letter: HTMLElement) => query.some((typed) => typed[0] === letter.dataset.letter);
+    list.append(...letters.filter(startsTyped), ...letters.filter((letter) => !startsTyped(letter)));
     const message = $('no-match');
     message.hidden = shown > 0;
     const long = query.find((word) => word.length > 2);
-    message.textContent = shown ? '' : long ? `Press Check to look up ${long}.` : `No two-letter words start with ${query.join(' or ')}.`;
+    message.textContent = shown ? '' : long ? `Press Check to look up ${long}.` : `No two-letter words match ${query.join(' or ')}.`;
   }
 
   function check() {
