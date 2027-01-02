@@ -13,7 +13,7 @@ const schema = {
       '@id': 'https://savoie.app/#website',
       url: 'https://savoie.app/',
       name: 'Savoie Apps',
-      description: 'Small independent iPhone apps across productivity, finance, and utilities.',
+      description: 'Small independent iPhone apps for running, getting dressed, relationships, focus and everyday jobs.',
       publisher: { '@id': 'https://savoie.app/#savoie-apps' },
     },
     {
@@ -21,12 +21,14 @@ const schema = {
       '@id': 'https://savoie.app/#savoie-apps',
       name: 'Savoie Apps',
       url: 'https://savoie.app/',
-      logo: 'https://savoie.app/assets/images/savoie-apps-social-preview.png',
+      logo: 'https://savoie.app/icon-512.png',
+      founder: { '@type': 'Person', name: 'Eric Savoie' },
+      sameAs: ['https://github.com/EricSavoie119', 'https://www.linkedin.com/in/eric-savoie-2a713241/'],
     },
   ],
 };
 ---
-<Layout title="Savoie Apps | Apps & Tools" description="Independent iPhone apps and useful tools from Savoie Apps. Explore BeLoved, Flip Clock Flow, Infinite Ruler and more, or get in touch about working together." canonicalUrl="https://savoie.app/" ogImageAlt="Savoie Apps — Small iPhone apps, thoughtfully made." analyticsPageType="portfolio_home" customStyles>
+<Layout title="Savoie Apps: iPhone Apps by Eric Savoie" description="iPhone apps by Eric Savoie: Onward for running, Outfitted for planning outfits, BeLoved for anniversaries, plus a flip clock, a ruler and more." canonicalUrl="https://savoie.app/" ogImageAlt="Savoie Apps — Small iPhone apps, thoughtfully made." analyticsPageType="portfolio_home" customStyles>
   <link slot="head" rel="stylesheet" href={homeStyles} />
   <style slot="head" is:inline set:html={featuredStyles}></style>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -35,7 +37,7 @@ const schema = {
   <header class="hero" id="top">
     <img class="landscape" src="/assets/home/mountain.webp" alt="A small figure standing on a rocky ridge beneath a vast cloudy mountain sky" fetchpriority="high">
     <nav aria-label="Main navigation"><a class="brand" href="#top">savoie<span>✳</span></a><div class="links"><a href="#apps">Apps & tools</a><a class="about-link" href="#about">The person behind them</a><a class="contact" href="mailto:eric@savoie.app" data-analytics-event="developer_contact_opened" data-analytics-destination="email" data-analytics-placement="portfolio_home">Say hello<svg viewBox="0 0 30 26" aria-hidden="true" focusable="false"><path d="M3 22 C14 23 11 8 25 5 M18 3 Q23 4 25 5 Q25 10 23 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></nav>
-    <h1 class="sr-only">Eric Savoie — apps & tools</h1>
+    <h1 class="sr-only">Savoie Apps: iPhone apps by Eric Savoie</h1>
     <div class="hero-content"><a class="cta trail-link" href="#apps"><span>View my apps</span><svg viewBox="0 0 230 250" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="unwind-line" d="M8 97 C-55 28 100 -2 173 18 C260 37 255 105 150 113 C100 119 35 120 8 97"/><path class="unwind-tip" d="M180 218 Q190 225 192 228 Q197 217 204 212" opacity="0"/></svg></a></div>
     <div id="stage" aria-label="Introduction concept"></div>
   </header>
@@ -47,7 +49,6 @@ const schema = {
       <a class="app-row" href="/apps/look-at-yourself/" data-analytics-event="product_page_opened" data-analytics-app="LookAtYourself" data-analytics-placement="portfolio_home"><img src="/assets/images/apps/LookAtYourself/icon.webp" alt="" loading="lazy"><div><h3>LookAtYourself</h3><p>A moment to pause before you keep scrolling.</p></div><span class="arrow">↗</span></a>
       <a class="app-row" href="/apps/gridmetrics/" data-analytics-event="product_page_opened" data-analytics-app="GridMetrics" data-analytics-placement="portfolio_home"><img src="/assets/images/thumbs/gridmetrics.webp" alt="" loading="lazy"><div><h3>GridMetrics</h3><p>Find a cleaner time to use electricity.</p></div><span class="arrow">↗</span></a>
       <a class="app-row" href="/apps/bread-engineer/" data-analytics-event="product_page_opened" data-analytics-app="Bread Engineer" data-analytics-placement="portfolio_home"><img src="/assets/images/thumbs/bread-engineer.webp" alt="" loading="lazy"><div><h3>Bread Engineer</h3><p>Bread recipes, dough timing and step alarms.</p></div><span class="arrow">↗</span></a>
-      <a class="app-row" href="/apps/fast-simple-invoice-maker/" data-analytics-event="product_page_opened" data-analytics-app="Fast Simple Invoice Maker" data-analytics-placement="portfolio_home"><img src="/assets/images/thumbs/fast-simple-invoice-maker.webp" alt="" loading="lazy"><div><h3>Fast Simple Invoice Maker</h3><p>Professional invoices, without the busywork.</p></div><span class="arrow">↗</span></a>
       <a class="app-row" href="/apps/easymode/" data-analytics-event="product_page_opened" data-analytics-app="Easymode" data-analytics-placement="portfolio_home"><img src="/assets/images/apps/EasyMode/icon.webp" alt="" loading="lazy"><div><h3>Easymode <span class="soon">COMING SOON</span></h3><p>A calmer way to manage life admin.</p></div><span class="arrow">↗</span></a>
     </div>
     </section>

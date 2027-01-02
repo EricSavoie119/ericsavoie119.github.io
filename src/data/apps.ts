@@ -8,11 +8,28 @@ export interface App {
   links: {
     appStore?: string;
     features?: string;
-    website?: string;
   };
 }
 
 export const apps: App[] = [
+  {
+    name: 'Onward',
+    comingSoon: true,
+    image: '/assets/images/apps/Onward/icon.webp',
+    category: 'Adaptive running plan',
+    description: 'Two weeks of runs and floor workouts, adjusted after everything you record.',
+    tech: ['SwiftUI', 'HealthKit'],
+    links: { features: '/apps/onward/' },
+  },
+  {
+    name: 'Outfitted',
+    comingSoon: true,
+    image: '/assets/images/apps/Outfitted/icon.webp',
+    category: 'Outfit planner',
+    description: 'Outfits for your week and the weather, from the clothes you already own.',
+    tech: ['SwiftUI', 'StoreKit', 'Supabase'],
+    links: { features: '/apps/outfitted/' },
+  },
   {
     name: 'Easymode',
     comingSoon: true,
@@ -53,18 +70,6 @@ export const apps: App[] = [
     links: {
       appStore: 'https://apps.apple.com/gb/app/beloved/id6752829410',
       features: '/apps/beloved/',
-    },
-  },
-  {
-    name: 'Fast Simple Invoice Maker',
-    image: '/assets/images/thumbs/fast-simple-invoice-maker.webp',
-    category: 'Create professional invoices fast',
-    description: 'Create professional invoices in your browser or on iPhone. Download PDFs, save clients and share private invoice links.',
-    tech: ['PDFKit'],
-    links: {
-      appStore: 'https://apps.apple.com/gb/app/fast-simple-invoice-maker/id6752559476',
-      website: 'https://fastsimpleinvoice.com/',
-      features: '/apps/fast-simple-invoice-maker/',
     },
   },
   {

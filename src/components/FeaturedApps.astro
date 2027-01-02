@@ -1,10 +1,37 @@
 ---
+import { getAppPage } from '../data/appPages';
+
+const outfittedLive = Boolean(getAppPage('outfitted')?.appStoreUrl);
 const dialMarks = Array.from({ length: 60 }, (_, i) => ({ angle: i * 6, outer: i % 5 ? 18 : 9, inner: i % 5 ? 24 : 29 }));
 const rulerUnits = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
 ---
+<section class="chapter onward-chapter" id="onward">
+  <div class="scene duo-scene">
+    <div class="duo-meta"><span>01 / ONWARD</span><span>iPHONE · PREVIEW</span></div>
+    <div class="duo-layout">
+      <div class="duo-copy"><p class="duo-kicker">RUNS, WORKOUTS, REST</p><h2>Onward.<span class="preview-tag">Preview</span></h2><p class="duo-description">A running plan that<br />listens to your legs.</p><a class="duo-cta" href="/apps/onward/" data-analytics-event="product_page_opened" data-analytics-app="Onward" data-analytics-placement="portfolio_home">See the preview <svg width="64" height="38" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 70 40" aria-hidden="true" focusable="false"><path d="M3 31 C35 37 32 8 64 9 M52 4 Q60 7 64 9 Q64 16 59 23" /></svg></a></div>
+      <div class="duo-media">
+        <div class="duo-phone duo-back"><img src="/assets/images/apps/Onward/product/plan.webp" width="644" height="1150" alt="Onward app showing a week of runs, workouts and a rest day" loading="lazy" /></div>
+        <div class="duo-phone duo-front"><img src="/assets/images/apps/Onward/product/route.webp" width="644" height="1400" alt="Onward app planning a running route through Hyde Park" loading="lazy" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter outfitted-chapter" id="outfitted">
+  <div class="scene duo-scene">
+    <div class="duo-meta"><span>02 / OUTFITTED</span><span>{outfittedLive ? 'iPHONE' : 'COMING SOON'}</span></div>
+    <div class="duo-layout">
+      <div class="duo-copy"><p class="duo-kicker">FROM YOUR OWN WARDROBE</p><h2>Out<em>fitted.</em></h2><p class="duo-description">An outfit for every day,<br />from clothes you own.</p><a class="duo-cta" href="/apps/outfitted/" data-analytics-event="product_page_opened" data-analytics-app="Outfitted" data-analytics-placement="portfolio_home">Explore Outfitted <svg width="64" height="38" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 70 40" aria-hidden="true" focusable="false"><path d="M3 31 C35 37 32 8 64 9 M52 4 Q60 7 64 9 Q64 16 59 23" /></svg></a></div>
+      <div class="duo-media">
+        <div class="duo-phone duo-back"><img src="/assets/images/apps/Outfitted/product/calendar.webp" width="660" height="1434" alt="Outfitted app calendar with an outfit for each day" loading="lazy" /></div>
+        <div class="duo-phone duo-front"><img src="/assets/images/apps/Outfitted/product/outfit.webp" width="660" height="1434" alt="Outfitted app showing a coat, fleece, jeans and boots laid out as one outfit" loading="lazy" /></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="chapter beloved-chapter beloved-options" data-variant="A" id="beloved">
   <div class="scene options-scene">
-    <div class="option-label"><span>01 / BELOVED</span><span>iPHONE &amp; iPAD</span></div>
+    <div class="option-label"><span>03 / BELOVED</span><span>iPHONE &amp; iPAD</span></div>
     <div class="river-layout">
       <div class="option-copy"><p class="option-kicker">THE DAYS THAT MATTER</p><h2>Be<em>Loved.</em></h2><p class="option-description">Keep your shared<br />milestones close.</p><a class="option-cta" href="/apps/beloved/" data-analytics-event="product_page_opened" data-analytics-app="BeLoved" data-analytics-placement="portfolio_home">Explore BeLoved <svg width="64" height="38" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 70 40" aria-hidden="true" focusable="false"><path d="M3 31 C35 37 32 8 64 9 M52 4 Q60 7 64 9 Q64 16 59 23" /></svg></a></div>
       <div class="river-media"><div class="option-film"><video muted playsinline loop controls preload="none" poster="/assets/home/beloved-poster.jpg" aria-label="BeLoved captioned app video" data-src="/assets/home/beloved-demo.mp4"></video></div></div>
@@ -14,7 +41,7 @@ const rulerUnits = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '
 </section>
 <section class="chapter clock-chapter mechanical-clock" id="clock">
   <div class="scene machine-scene">
-    <div class="machine-meta"><span>02 / FLIP CLOCK FLOW</span><span>iPHONE &amp; iPAD</span></div>
+    <div class="machine-meta"><span>04 / FLIP CLOCK FLOW</span><span>iPHONE &amp; iPAD</span></div>
     <div class="machine-heading"><h2>Flip Clock<br /><span>Flow.</span></h2><div class="machine-intro"><p>A clock. A focus timer.<br />Fewer distractions.</p><a href="/apps/flip-clock-flow/" data-analytics-event="product_page_opened" data-analytics-app="Flip Clock Flow" data-analytics-placement="portfolio_home">Explore the app <span aria-hidden="true">↗</span></a></div></div>
     <div class="machine-stage">
       <svg class="machine-dial" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="190" /><circle cx="200" cy="200" r="164" />{dialMarks.map(mark => <line x1="200" y1={mark.outer} x2="200" y2={mark.inner} transform={`rotate(${mark.angle} 200 200)`} />)}<path d="M200 200 L105 105 M200 200 L200 62" /><circle cx="200" cy="200" r="8" /></svg>
@@ -27,7 +54,7 @@ const rulerUnits = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '
 </section>
 <section class="chapter ruler-chapter survey-ruler" id="ruler">
   <div class="scene survey-scene">
-    <div class="survey-meta"><span>03 / INFINITE RULER</span><span>MEASUREMENT / iPHONE</span></div>
+    <div class="survey-meta"><span>05 / INFINITE RULER</span><span>MEASUREMENT / iPHONE</span></div>
     <div class="survey-layout">
       <div class="survey-copy"><p class="survey-kicker">BEYOND THE EDGE</p><h2>Infinite<br /><em>Ruler.</em></h2><p class="survey-description">A ruler that keeps going<br />beyond your screen.</p><a class="survey-cta" href="/apps/infinite-ruler/" data-analytics-event="product_page_opened" data-analytics-app="Infinite Ruler" data-analytics-placement="portfolio_home">Explore the app <svg width="64" height="38" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 70 40" aria-hidden="true" focusable="false"><path d="M3 31 C35 37 32 8 64 9 M52 4 Q60 7 64 9 Q64 16 59 23" /></svg></a></div>
       <figure class="survey-product"><div class="survey-image"><img src="/assets/images/apps/infiniteruler/product/infinite.webp" width="900" height="1955" alt="Infinite Ruler app showing its continuous ruler, A and B measurement markers, and calibration controls" loading="lazy" /></div><figcaption>CM / FRACTIONAL INCHES</figcaption></figure>

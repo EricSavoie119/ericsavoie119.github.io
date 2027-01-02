@@ -9,6 +9,8 @@ export function getStaticPaths() {
 
 interface Props { guide: SearchGuide }
 const { guide } = Astro.props;
+// Google shows the site name itself, so leave it off when it would push the title past about 60 characters.
+const pageTitle = guide.title.length > 46 ? guide.title : `${guide.title} | Savoie Apps`;
 const canonicalUrl = `https://savoie.app/guides/${guide.slug}/`;
 const relatedGuides = guide.relatedGuideSlugs
   .map((slug) => guides.find((candidate) => candidate.slug === slug))
@@ -24,8 +26,8 @@ const schema = {
       datePublished: guide.publishedAt,
       dateModified: guide.updatedAt,
       mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
-      author: { '@id': 'https://savoie.app/#savoie-apps' },
-      publisher: { '@id': 'https://savoie.app/#savoie-apps' },
+      author: { '@type': 'Organization', '@id': 'https://savoie.app/#savoie-apps', name: 'Savoie Apps', url: 'https://savoie.app/' },
+      publisher: { '@type': 'Organization', '@id': 'https://savoie.app/#savoie-apps', name: 'Savoie Apps', url: 'https://savoie.app/' },
       image: `https://savoie.app${guide.socialImage}`,
       about: { '@id': `https://savoie.app/apps/${guide.appSlug}/#app` },
       ...(guide.sources && { citation: guide.sources.map((source) => source.url) }),
@@ -62,7 +64,7 @@ const schema = {
 ---
 
 <Layout
-  title={`${guide.title} | Savoie Apps`}
+  title={pageTitle}
   description={guide.description}
   canonicalUrl={canonicalUrl}
   ogImage={`https://savoie.app${guide.socialImage}`}

@@ -21,7 +21,7 @@ const softwareApplication = {
   description: metaDescription,
   url: canonicalUrl,
   image: `https://savoie.app${app.icon}`,
-  author: { '@id': 'https://savoie.app/#savoie-apps' },
+  author: { '@type': 'Organization', '@id': 'https://savoie.app/#savoie-apps', name: 'Savoie Apps', url: 'https://savoie.app/' },
   ...(app.appStoreUrl
     ? {
         downloadUrl: app.appStoreUrl,
@@ -37,7 +37,7 @@ const schema = {
       '@type': 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
-      name: `${app.name} — ${app.headline}`,
+      name: app.seoTitle,
       description: metaDescription,
       isPartOf: { '@id': 'https://savoie.app/#website' },
       about: { '@id': `${canonicalUrl}#app` },
@@ -66,7 +66,7 @@ const schema = {
 ---
 
 <Layout
-  title={`${app.name} — ${app.headline}`}
+  title={app.seoTitle}
   description={metaDescription}
   canonicalUrl={canonicalUrl}
   ogImage={`https://savoie.app${app.heroScreenshot}`}

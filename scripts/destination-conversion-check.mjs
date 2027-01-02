@@ -8,7 +8,6 @@ const manifestRoot = resolve(repositoryRoot, '..', 'Portfolio Dashboard', 'confi
 const appSlugs = [
   'beloved',
   'bread-engineer',
-  'fast-simple-invoice-maker',
   'flip-clock-flow',
   'gridmetrics',
   'infinite-ruler',
