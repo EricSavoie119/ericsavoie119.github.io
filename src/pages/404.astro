@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout title="Page not found | Savoie Apps" description="This page is no longer here." canonicalUrl="https://savoie.app/404.html" analyticsPageType="not_found" noindex>
+  <Navbar />
+  <main>
+    <div class="container missing">
+      <h1>This page isn’t here.</h1>
+      <p>It may have moved, or belong to an app that has been retired.</p>
+      <p><a href="/#apps">See the apps</a> or <a href="/guides/">read the guides</a>.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .missing { min-height: 50vh; padding: 6rem 0; }
+  h1 { color: var(--color-text-primary); font-size: 2rem; letter-spacing: -.5px; margin-bottom: 1rem; }
+  p { color: var(--color-text-secondary); margin-bottom: 1rem; }
+  a { text-decoration: underline; }
+</style>

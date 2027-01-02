@@ -17,12 +17,15 @@ export interface AppPage {
   accentDark: string;
   eyebrow: string;
   headline: string;
+  /** Browser and search-result title: app name plus what people search for, under 60 characters. */
+  seoTitle: string;
   subhead: string;
   metaDescription?: string;
   marketingMaterialVersion?: string;
   appStoreUrl?: string;
-  websiteUrl?: string;
-  availability?: 'app-store' | 'coming-soon' | 'pilot';
+  availability?: 'app-store' | 'coming-soon' | 'pilot' | 'preview';
+  /** Short line beside the main button, when "No account required" doesn't fit. */
+  accessNote?: string;
   privacyUrl?: string;
   supportUrl?: string;
   heroScreenshot: string;
@@ -41,6 +44,165 @@ export interface AppPage {
 
 export const appPages: AppPage[] = [
   {
+    slug: 'onward',
+    name: 'Onward',
+    category: 'HealthApplication',
+    icon: '/assets/images/apps/Onward/icon.webp',
+    accent: '#1f7a55',
+    accentDark: '#12352b',
+    eyebrow: 'Onward · Preview',
+    headline: 'A running plan that listens.',
+    seoTitle: 'Onward: Adaptive Running Plan App for iPhone (Preview)',
+    subhead:
+      'Onward plans your next two weeks of runs and floor workouts, then adjusts them after everything you record—how far you went, how hard it felt and what your body is telling you.',
+    metaDescription:
+      'Onward is an iPhone running app in preview. It plans two weeks of runs and floor workouts, then adapts the plan to how each session felt.',
+    availability: 'preview',
+    accessNote: 'In preview · Not on the App Store yet',
+    heroScreenshot: '/assets/images/apps/Onward/product/route.webp',
+    heroScreenshotAlt: 'Onward planning a 0.8 km running route along footpaths in Hyde Park',
+    benefits: ['Two weeks, always planned', 'Adapts to how you feel', 'Runs and floor workouts'],
+    sections: [
+      {
+        eyebrow: 'Your next two weeks',
+        title: 'Know what today is for.',
+        body:
+          'Choose a goal: stay in shape, run further, run faster, or both. Onward lays out easy runs, longer runs, workouts and rest days, and you can move any session to a day that suits you better.',
+        screenshot: '/assets/images/apps/Onward/product/plan.webp',
+        screenshotAlt: 'Onward plan for one week with easy, tempo and long runs, workouts and a rest day',
+      },
+      {
+        eyebrow: 'After every run',
+        title: 'Say how it felt. The plan changes.',
+        body:
+          'A quick check-in asks how hard it was and how your body feels. Heavy legs, a niggle or a bad night’s sleep make the next few days easier. A missed run is never piled on top of the next one.',
+        screenshot: '/assets/images/apps/Onward/product/check-in.webp',
+        screenshotAlt: 'Onward check-in after a hard run, with heavy or sore legs and slept badly selected',
+      },
+      {
+        eyebrow: 'Strength without a gym',
+        title: 'Floor workouts that fit around your runs.',
+        body:
+          'Guided warm-ups and floor workouts are part of the same plan, so leg work stays away from the day before a hard run.',
+        screenshot: '/assets/images/apps/Onward/product/workout.webp',
+        screenshotAlt: 'Onward guided warm-up with a countdown and an illustrated exercise',
+      },
+      {
+        eyebrow: 'Somewhere new to run',
+        title: 'Plan a route on real footpaths.',
+        body:
+          'Tap where you want to go and Onward finds a way there along paths and quieter streets, then back to the start. Save the routes you like and run them again.',
+        screenshot: '/assets/images/apps/Onward/product/route.webp',
+        screenshotAlt: 'Onward route planner showing a path through Hyde Park with Back to start and Save route buttons',
+      },
+    ],
+    trustEyebrow: 'Yours by default',
+    trustTitle: 'Your training stays on your iPhone.',
+    trustBody:
+      'Training is kept on your phone and in Apple Health. It is only sent elsewhere if you turn on the AI coach, keep your plan in an account or share an activity with friends.',
+    footnote:
+      'Onward is in preview and not yet available on the App Store, so features and screens may change. It gives general training guidance, not medical advice.',
+    finalEyebrow: 'In preview',
+    faq: [
+      {
+        question: 'Can I download Onward yet?',
+        answer: 'Not from the App Store. Onward is still in preview, and this page will link to it when it is released.',
+      },
+      {
+        question: 'How does Onward change my running plan?',
+        answer:
+          'It reviews what you recorded after every run, workout or change of setting, then lays out the next 14 days again. Pain, hard efforts, poor sleep and time off make the plan easier; steady weeks let it grow gradually.',
+      },
+      {
+        question: 'Does it work with Apple Health?',
+        answer:
+          'Yes. With your permission, Onward can read runs and workouts recorded by a watch or another app through Apple Health and count them towards your plan.',
+      },
+    ],
+  },
+  {
+    // When Outfitted is live: add appStoreUrl ('https://apps.apple.com/app/id6847215017') and delete availability
+    // and accessNote. The homepage label and the download buttons follow from appStoreUrl.
+    slug: 'outfitted',
+    name: 'Outfitted',
+    category: 'LifestyleApplication',
+    icon: '/assets/images/apps/Outfitted/icon.webp',
+    accent: '#3d4b5c',
+    accentDark: '#2a3541',
+    eyebrow: 'Outfitted · Your personal stylist',
+    headline: 'Wear more of what you own.',
+    seoTitle: 'Outfitted: Outfit Planner for the Clothes You Own',
+    subhead:
+      'Outfitted plans what to wear from the clothes already in your wardrobe, matched to your week and the weather, and shows each outfit laid out and ready.',
+    metaDescription:
+      'Outfitted is an iPhone outfit planner that styles the clothes you already own. Plan your week around the weather, and pack for trips with less.',
+    availability: 'coming-soon',
+    accessNote: 'Coming soon to the App Store',
+    privacyUrl: 'https://outfitted.savoie.app/privacy.html',
+    supportUrl: 'https://outfitted.savoie.app/support.html',
+    heroScreenshot: '/assets/images/apps/Outfitted/product/outfit.webp',
+    heroScreenshotAlt: 'Outfitted showing a complete outfit with a coat, fleece, jeans and boots laid out together',
+    benefits: ['Outfits from your own clothes', 'Planned around the weather', 'Packing lists for trips'],
+    sections: [
+      {
+        eyebrow: 'Your week, dressed',
+        title: 'Tell it your days. Get your outfits.',
+        body:
+          'Mark each day as office, working from home, off, going out or travelling. Outfitted checks the weather where you will be and plans an outfit for each one.',
+        screenshot: '/assets/images/apps/Outfitted/product/plan-week.webp',
+        screenshotAlt: 'Outfitted week planner with office, work from home, off, out and travel choices for each day',
+      },
+      {
+        eyebrow: 'Everything in one calendar',
+        title: 'See what you wore, and what’s next.',
+        body:
+          'Outfits sit in a calendar, so you can look ahead, swap a day or mark what you actually wore and keep more of your wardrobe in use.',
+        screenshot: '/assets/images/apps/Outfitted/product/calendar.webp',
+        screenshotAlt: 'Outfitted calendar showing a planned or worn outfit for each day of the month',
+      },
+      {
+        eyebrow: 'Your real wardrobe',
+        title: 'Built from photos of your clothes.',
+        body:
+          'Photograph what you own and Outfitted sorts it into a wardrobe you can search by name, colour or brand.',
+        screenshot: '/assets/images/apps/Outfitted/product/my-items.webp',
+        screenshotAlt: 'Outfitted wardrobe filtered to coats and jackets, each shown from its own photo',
+      },
+      {
+        eyebrow: 'For trips away',
+        title: 'Pack less and still have an outfit.',
+        body:
+          'Choose your dates and bag size. Outfitted picks pieces that work together, plans each day and gives you a packing list to tick off.',
+        screenshot: '/assets/images/apps/Outfitted/product/packing.webp',
+        screenshotAlt: 'Outfitted packing list for four days in Edinburgh, with 11 pieces making four outfits',
+      },
+    ],
+    trustEyebrow: 'You choose what it sees',
+    trustTitle: 'Your wardrobe, with your permission.',
+    trustBody:
+      'Outfitted uses Google Gemini to read your garment photos and plan outfits. It asks first, never sends your name or email to Gemini, and lets you withdraw permission or delete your account and everything in it from Settings.',
+    footnote:
+      'Outfitted needs an account. Some features, including trips, require Outfitted Premium. Subscription terms are shown in the app before purchase.',
+    finalEyebrow: 'Get dressed with less thinking',
+    faq: [
+      {
+        question: 'Does Outfitted only use clothes I already own?',
+        answer:
+          'Outfits are planned from the clothes you have added. It can also suggest a piece that would work with your wardrobe, but you never need to buy anything to get an outfit.',
+      },
+      {
+        question: 'Does it take the weather into account?',
+        answer:
+          'Yes. It uses the forecast for the town you will be in on each day, so a cold or wet day gets a coat and suitable shoes.',
+      },
+      {
+        question: 'Is Outfitted free?',
+        answer:
+          'There is a free plan that includes one week plan a week. Outfitted Premium adds more, including planning again at any time and packing for trips.',
+      },
+    ],
+  },
+  {
     slug: 'easymode',
     name: 'Easymode',
     category: 'Productivity',
@@ -49,6 +211,7 @@ export const appPages: AppPage[] = [
     accentDark: '#111111',
     eyebrow: 'Make room for what matters',
     headline: 'Feel on top of life again.',
+    seoTitle: 'Easymode: Life Admin App for Gmail & Calendar',
     subhead:
       'Easymode turns the loose ends competing for your attention into a calm, manageable plan—so you can stop carrying everything in your head.',
     metaDescription:
@@ -125,6 +288,7 @@ export const appPages: AppPage[] = [
     accentDark: '#6d3425',
     eyebrow: 'A calmer way to bake bread',
     headline: 'Know what to do. Know when to do it.',
+    seoTitle: 'Bread Engineer: Bread Timer & Baking Schedule App',
     subhead:
       'Bread Engineer turns a full bread recipe into one clear, adjustable schedule—with the current step, finish time and alarm always close at hand.',
     appStoreUrl: 'https://apps.apple.com/gb/app/bread-engineer/id6738381066',
@@ -204,6 +368,7 @@ export const appPages: AppPage[] = [
     accentDark: '#8f1835',
     eyebrow: 'A home for your love story',
     headline: 'Add your person. Keep every moment close.',
+    seoTitle: 'BeLoved: Anniversary Tracker & Widget for iPhone',
     subhead:
       'BeLoved brings anniversaries, milestones, special dates and a beautiful relationship widget together—so the moments that matter never get lost in the calendar.',
     appStoreUrl: 'https://apps.apple.com/gb/app/beloved/id6752829410',
@@ -279,6 +444,7 @@ export const appPages: AppPage[] = [
     accentDark: '#0a3b99',
     eyebrow: 'A clearer energy forecast for Great Britain',
     headline: 'Know when to use electricity.',
+    seoTitle: 'GridMetrics: Best Time to Use Electricity in Britain',
     subhead:
       'GridMetrics turns the next 24 hours of grid and tariff data into one practical recommendation: the cleanest time to run everyday appliances, with price considered when available.',
     appStoreUrl: 'https://apps.apple.com/gb/app/gridmetrics/id6752292390',
@@ -355,6 +521,7 @@ export const appPages: AppPage[] = [
     accentDark: '#8f1d35',
     eyebrow: 'Clock. Focus. Back to what matters.',
     headline: 'Make time feel intentional.',
+    seoTitle: 'Flip Clock Flow: Flip Clock & Focus Timer for iPhone',
     subhead:
       'A calm flip clock, focus timer, Live Activities and widgets—with optional Screen Time blocking when you want a stronger boundary.',
     metaDescription:
@@ -438,6 +605,7 @@ export const appPages: AppPage[] = [
     accentDark: '#9f3016',
     eyebrow: 'Face your scrolling habit',
     headline: 'Make your Screen Time limit harder to ignore.',
+    seoTitle: 'LookAtYourself: Screen Time Limit App for iPhone',
     subhead:
       'Choose the app or website taking your time, set a daily limit, and meet a private mirror pause before deciding whether to stop or keep going.',
     metaDescription:
@@ -514,91 +682,6 @@ export const appPages: AppPage[] = [
     ],
   },
   {
-    slug: 'fast-simple-invoice-maker',
-    name: 'Fast Simple Invoice Maker',
-    marketingMaterialVersion: 'fast-simple-invoice-maker-2.1-testflight-2026-09-01',
-    category: 'Business',
-    icon: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/appstore.png',
-    accent: '#4f7ed8',
-    accentDark: '#244c94',
-    eyebrow: 'Invoice online or on iPhone',
-    headline: 'Create a professional invoice in minutes.',
-    subhead:
-      'Create invoices in your browser or on iPhone, download polished PDFs and share private invoice links. Use the standalone website without installing an app.',
-    metaDescription:
-      'Create professional PDF invoices on iPhone, save clients and business details, track payment status and share each invoice from one focused app.',
-    appStoreUrl: 'https://apps.apple.com/gb/app/fast-simple-invoice-maker/id6752559476',
-    websiteUrl: 'https://fastsimpleinvoice.com/',
-    privacyUrl: '/legal/privacy-policy/',
-    supportUrl: 'mailto:eric@savoie.app',
-    heroScreenshot: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/hero-invoice-pdf.png',
-    heroScreenshotAlt: 'A professional invoice PDF created with Fast Simple Invoice Maker on iPhone',
-    benefits: ['Create invoices quickly', 'Export polished PDFs', 'Keep clients and payments organised'],
-    sections: [
-      {
-        eyebrow: 'From details to invoice',
-        title: 'Build the invoice without rebuilding your business profile.',
-        body:
-          'Save your business and client details, then add line items, quantities, units, tax, discounts and payment terms. The important information stays together and is ready for the next invoice.',
-        screenshot: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/add-invoice-form.png',
-        screenshotAlt: 'Invoice form with client details, line items, tax, discount and payment terms',
-      },
-      {
-        eyebrow: 'Ready to send',
-        title: 'Turn the finished invoice into a professional PDF.',
-        body:
-          'Preview the document, choose a PDF theme and share the result using the app your client prefers. Ordinary PDF invoices work without an account and can be created offline.',
-        screenshot: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/pdf-themes.png',
-        screenshotAlt: 'A gallery of professional invoice PDF themes',
-      },
-      {
-        eyebrow: 'Optional online payment',
-        title: 'Add a payment link when the invoice needs one.',
-        body:
-          'The optional online-invoice flow can include a Stripe payment link so a client can pay from the shared invoice. Stripe is separate and is not required to create or send a normal PDF.',
-        screenshot: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/stripe-get-paid.png',
-        screenshotAlt: 'An invoice with an optional Stripe payment link',
-      },
-      {
-        eyebrow: 'A clearer record',
-        title: 'See what is paid, unpaid or overdue.',
-        body:
-          'Keep invoices and clients in one searchable history, update payment status and create a receipt PDF after an invoice has been paid.',
-        screenshot: '/assets/images/apps/Fast%20Simple%20Invoice%20Maker/invoice-list-search.png',
-        screenshotAlt: 'Searchable invoice history with paid and unpaid status',
-      },
-    ],
-    trustEyebrow: 'Your invoicing data stays useful',
-    trustTitle: 'Create ordinary PDF invoices without an account.',
-    trustBody:
-      'Your business profile, clients and invoice records are kept for the invoicing workflow. Optional online invoices and Stripe payment links require their own online setup; they are not required for normal PDF creation and sharing.',
-    footnote:
-      'You remain responsible for the invoice details, tax treatment, payment terms and record-keeping requirements that apply to your business and region.',
-    finalEyebrow: 'Send the invoice and get back to the work',
-    faq: [
-      {
-        question: 'Can I create and send an invoice entirely from my iPhone?',
-        answer:
-          'Yes. Add the client and line items, preview the finished invoice, generate a PDF and share it from your iPhone.',
-      },
-      {
-        question: 'Do I need an account or Stripe?',
-        answer:
-          'No. Ordinary PDF invoices can be created, saved and shared without an account. Stripe is only needed if you choose the optional online-payment workflow.',
-      },
-      {
-        question: 'Does it support VAT and GST?',
-        answer:
-          'The app provides tax labels, rates, seller and client tax identifiers, discounts, currencies and payment terms. You choose the details required for your invoice.',
-      },
-      {
-        question: 'Can I create a receipt after an invoice is paid?',
-        answer:
-          'Yes. After recording an invoice as paid, you can generate and share a receipt PDF for the payment record.',
-      },
-    ],
-  },
-  {
     slug: 'infinite-ruler',
     name: 'Infinite Ruler',
     marketingMaterialVersion: 'infinite-ruler-1.3-live-2026-08-25',
@@ -608,6 +691,7 @@ export const appPages: AppPage[] = [
     accentDark: '#07517f',
     eyebrow: 'A calibrated ruler that keeps going',
     headline: 'Measure from any point.',
+    seoTitle: 'Infinite Ruler: iPhone Ruler App in CM & Inches',
     subhead:
       'Infinite Ruler turns your iPhone into a practical ruler with centimetres, fractional inches, movable zero and A–B markers—then continues beyond the length of one screen.',
     appStoreUrl: 'https://apps.apple.com/gb/app/infinite-ruler/id6746876762',

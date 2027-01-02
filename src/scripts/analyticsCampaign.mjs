@@ -39,10 +39,6 @@ export function attributedAppStoreUrl(href, utmCampaign) {
 }
 
 export const BLUESKY_APP_CAMPAIGNS = {
-  fsim: {
-    token: 'fsim_bluesky_2026_08',
-    destination: 'https://apps.apple.com/gb/app/fast-simple-invoice-maker/id6752559476',
-  },
   infiniteRuler: {
     token: 'infinite_ruler_bluesky_2026_08',
     destination: 'https://apps.apple.com/gb/app/infinite-ruler/id6746876762',

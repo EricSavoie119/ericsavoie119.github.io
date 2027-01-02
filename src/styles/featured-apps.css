@@ -1,4 +1,29 @@
 /* Featured app showcases, promoted from the approved design studies. */
+/* Onward and Outfitted share one layout: big name, one line, two overlapping screens. */
+.onward-chapter{--vista-ground:#c9f45c;background:#c9f45c;color:#12352b}
+.outfitted-chapter{--vista-ground:#3d4b5c;background:#3d4b5c;color:#f5eee4}
+.duo-scene{height:auto;min-height:940px;padding:55px 6% 140px}
+.onward-chapter .duo-scene{background:radial-gradient(ellipse at 76% 52%,#e6ffa0,transparent 56%)}
+.outfitted-chapter .duo-scene{background:radial-gradient(ellipse at 76% 52%,#5d6d80,transparent 56%)}
+.duo-meta{display:flex;justify-content:flex-end;gap:35px;font:10px/1.4 monospace;letter-spacing:2px;position:relative;z-index:3}
+.duo-layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;min-height:740px}
+.duo-copy{position:relative;z-index:3}
+.duo-kicker{font:10px/1.5 monospace;letter-spacing:2px;margin:0 0 32px}
+.duo-copy h2{font:400 clamp(76px,9.4vw,148px)/.9 Arial,sans-serif;letter-spacing:-.08em;margin:0}
+.onward-chapter h2{font-weight:700}
+.duo-copy h2 em{font:italic 1.05em/.9 Georgia,serif;letter-spacing:-.07em}
+.preview-tag{display:inline-block;vertical-align:super;margin-left:18px;padding:8px 13px;border:1px solid currentColor;border-radius:99px;font:400 12px/1 monospace;letter-spacing:1px}
+.duo-description{font:clamp(19px,2vw,28px)/1.45 Arial,sans-serif;letter-spacing:-.5px;margin:34px 0}
+.duo-cta{display:inline-flex;align-items:center;gap:18px;font:15px Arial,sans-serif;min-height:44px}
+.duo-cta svg{width:64px;height:38px;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.duo-media{position:relative;height:680px}
+.duo-phone{position:absolute;overflow:hidden;border-radius:30px;box-shadow:0 30px 60px #0a1f1a40}
+.duo-phone img{display:block;width:100%;height:auto}
+.duo-front{width:280px;right:4%;top:60px;transform:rotate(4deg);z-index:2}
+.duo-back{width:250px;right:calc(4% + 205px);top:16px;transform:rotate(-5deg)}
+@media(max-width:1000px) and (min-width:701px){.duo-front{width:230px}.duo-back{width:200px;right:calc(4% + 130px)}}
+@media(max-width:700px){.duo-scene{min-height:0;padding:45px 7% 120px}.duo-meta{font-size:9px;letter-spacing:1px}.duo-meta span:first-child{display:none}.duo-layout{display:block;min-height:0}.duo-copy{padding-top:58px}.duo-kicker{font-size:9px;margin-bottom:22px}.duo-copy h2{font-size:78px}.preview-tag{display:table;margin:20px 0 0}.duo-description{font-size:20px;margin:22px 0}.duo-media{height:490px;margin-top:36px}.duo-phone{border-radius:22px}.duo-front{width:205px;right:0;top:36px}.duo-back{width:180px;right:auto;left:0;top:0}}
+@media(prefers-reduced-motion:reduce){.duo-phone{transform:none}}
 .beloved-options{--vista-ground:#eee5e1;color:#241c1c;isolation:isolate}
 .beloved-options .options-scene{height:auto;min-height:940px;padding:45px 6% 140px;overflow:hidden}
 .beloved-options .vista-light{display:none}
